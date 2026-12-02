@@ -5,6 +5,13 @@ All notable changes to the Git Commit Message Generator extension will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-03
+
+### Added
+
+- Add an optional OpenAI-compatible HTTP backend. When `gitCommitGenerator.api.baseUrl` and `gitCommitGenerator.api.model` are set, commit messages are generated through that endpoint (e.g. a local gateway or DeepSeek) instead of the VS Code Language Model API, so the extension works without GitHub Copilot.
+- Add `gitCommitGenerator.api.key` and `gitCommitGenerator.api.maxInputTokens` settings.
+
 ## [1.4.0] - 2026-12-03
 
 ### Added

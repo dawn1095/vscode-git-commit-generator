@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-VS Code extension (`dawn1095.vscode-llm-api-git-commit-generator`, v1.4.0) that generates Git commit messages from repository changes using VS Code's built-in Language Model API (`vscode.lm`, e.g. GitHub Copilot) — no external HTTP calls, no API keys. Supports 15 commit styles, optional Gitmoji prefixes, eight commit-message languages (including Chinese), EN/ES UI localization, and smart body generation.
+VS Code extension (`dawn1095.vscode-llm-api-git-commit-generator`, v1.5.0) that generates Git commit messages from repository changes using either VS Code's built-in Language Model API (`vscode.lm`, e.g. GitHub Copilot) or an optional OpenAI-compatible HTTP endpoint (`gitCommitGenerator.api.*`, defaults to a local gateway). Supports 15 commit styles, optional Gitmoji prefixes, eight commit-message languages (including Chinese), EN/ES UI localization, and smart body generation.
 
 ## Architecture & Data Flow
 

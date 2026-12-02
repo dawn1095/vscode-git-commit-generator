@@ -2,7 +2,7 @@
   "name": "vscode-llm-api-git-commit-generator",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "publisher": "dawn1095",
   "icon": "resources/icon.png",
   "repository": {
@@ -189,6 +189,26 @@
             "%configuration.language.zh%"
           ],
           "description": "%configuration.language.description%"
+        },
+        "gitCommitGenerator.api.baseUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "OpenAI-compatible base URL, for example `http://127.0.0.1:3425/v1`. When set together with `gitCommitGenerator.api.model`, commit messages are generated through this endpoint instead of the VS Code Language Model API."
+        },
+        "gitCommitGenerator.api.model": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Model id for the OpenAI-compatible endpoint, for example `deepseek/deepseek-flash`."
+        },
+        "gitCommitGenerator.api.key": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "API key sent as `Authorization: Bearer`. Leave empty for local gateways that need no authentication."
+        },
+        "gitCommitGenerator.api.maxInputTokens": {
+          "type": "number",
+          "default": 128000,
+          "markdownDescription": "Approximate input token budget used to size the prompt for the OpenAI-compatible endpoint."
         },
         "gitCommitGenerator.style": {
           "type": "string",

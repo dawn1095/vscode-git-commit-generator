@@ -3,6 +3,7 @@ import { GenerationContext, CommitMessage, CommitStyle } from './types';
 import { ConfigManager } from './config';
 import { LogManager } from './logger';
 import { NotificationManager } from './notifications';
+import { ApiClient, ApiError } from './api';
 
 // Constants
 const MAX_RETRIES = 3;
@@ -220,6 +221,10 @@ export class LLMManager {
     const translation = ConfigManager.getTranslation();
 
     try {
+      if (ApiClient.isEnabled()) {
+        return await this.generateViaApi(context, translation.systemPrompt, progress, cancellationToken);
+      }
+
       progress?.report({ increment: 10, message: translation.messages.analyzingModel });
 
       // Get available model with fallback strategy
@@ -271,6 +276,48 @@ export class LLMManager {
       this.handleGenerationError(error);
       return undefined;
     }
+  }
+
+  /**
+   * Generate a commit message through an OpenAI-compatible HTTP endpoint.
+   */
+  private static async generateViaApi(
+    context: GenerationContext,
+    systemPrompt: string,
+    progress?: vscode.Progress<{ message?: string; increment?: number }>,
+    cancellationToken?: vscode.CancellationToken
+  ): Promise<CommitMessage> {
+    const translation = ConfigManager.getTranslation();
+    const settings = ApiClient.getSettings();
+
+    progress?.report({ increment: 10, message: translation.messages.analyzingModel });
+
+    const compressedContext = await this.compressContext(
+      ApiClient.tokenCounter(settings),
+      context,
+      systemPrompt,
+      settings.maxInputTokens - OUTPUT_HEADROOM_TOKENS,
+      progress,
+      cancellationToken
+    );
+
+    const promptText =
+      this.buildPromptText(compressedContext, systemPrompt) +
+      `\n\nGit diff:\n${compressedContext.diff}`;
+
+    progress?.report({ increment: 30, message: translation.messages.generating });
+
+    const fullMessage = await ApiClient.chat(promptText, settings, progress, cancellationToken);
+
+    progress?.report({ increment: 30, message: translation.messages.parsingResponse });
+
+    const commitMessage = this.parseCommitMessage(fullMessage);
+    if (!compressedContext.includeBody) {
+      commitMessage.body = undefined;
+    }
+
+    progress?.report({ increment: 10, message: translation.messages.done });
+    return commitMessage;
   }
 
   /**
@@ -489,14 +536,9 @@ export class LLMManager {
   }
 
   /**
-   * Build the prompt for the LLM
+   * Build the textual instruction prompt shared by the VS Code LM and HTTP API paths.
    */
-  static buildPrompt(
-    context: GenerationContext,
-    systemPrompt: string
-  ): vscode.LanguageModelChatMessage[] {
-    const messages: vscode.LanguageModelChatMessage[] = [];
-
+  static buildPromptText(context: GenerationContext, systemPrompt: string): string {
     // Build system prompt with style and configuration
     let prompt = systemPrompt;
 
@@ -536,7 +578,19 @@ export class LLMManager {
     // Add stats context
     prompt += `\n\nChange statistics: ${context.stats.filesChanged} files, ${context.stats.insertions} insertions(+), ${context.stats.deletions} deletions(-)`;
 
-    messages.push(vscode.LanguageModelChatMessage.User(prompt));
+    return prompt;
+  }
+
+  /**
+   * Build the prompt for the LLM
+   */
+  static buildPrompt(
+    context: GenerationContext,
+    systemPrompt: string
+  ): vscode.LanguageModelChatMessage[] {
+    const messages: vscode.LanguageModelChatMessage[] = [];
+
+    messages.push(vscode.LanguageModelChatMessage.User(this.buildPromptText(context, systemPrompt)));
 
     // Add the git diff (already sized to fit by compressContext)
     messages.push(vscode.LanguageModelChatMessage.User(`Git diff:\n${context.diff}`));
@@ -689,6 +743,8 @@ ${useGitmojis ? '- Add emoji for visual clarity' : ''}`,
       errorMessage = translation.messages.promptTooLarge;
     } else if (error instanceof InvalidModelResponseError) {
       errorMessage = translation.messages.invalidModelResponse;
+    } else if (error instanceof ApiError) {
+      errorMessage = error.message;
     } else if (error instanceof vscode.LanguageModelError) {
       errorMessage = this.handleLMError(error);
     }
