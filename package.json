@@ -2,7 +2,7 @@
   "name": "vscode-llm-api-git-commit-generator",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "publisher": "dawn1095",
   "icon": "resources/icon.png",
   "repository": {
@@ -197,8 +197,22 @@
         },
         "gitCommitGenerator.api.model": {
           "type": "string",
-          "default": "",
-          "markdownDescription": "Model id for the OpenAI-compatible endpoint, for example `deepseek/deepseek-flash`."
+          "default": "deepseek/deepseek-flash",
+          "enum": [
+            "deepseek/deepseek-flash",
+            "group/deepseek",
+            "group/free",
+            "group/gemini",
+            "group/glm",
+            "group/kimi",
+            "group/others",
+            "group/qwen",
+            "group/workbuddy",
+            "group/zcode",
+            "tokenrouter/deepseek/deepseek-v4.1-flash-1017-free",
+            "txhy-translate/hy"
+          ],
+          "markdownDescription": "Model id for the OpenAI-compatible endpoint. The dropdown lists the models currently exposed by the gateway; edit settings.json to use an id not shown here."
         },
         "gitCommitGenerator.api.key": {
           "type": "string",

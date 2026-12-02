@@ -5,6 +5,12 @@ All notable changes to the Git Commit Message Generator extension will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-03
+
+### Changed
+
+- Present `gitCommitGenerator.api.model` as a dropdown (`enum`) populated from the local gateway's available models instead of a free-text field.
+
 ## [1.5.0] - 2026-12-03
 
 ### Added
