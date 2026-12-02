@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-VS Code extension (`m1n.vscode-llm-api-git-commit-generator`, v1.3.0) that generates Git commit messages from repository changes using VS Code's built-in Language Model API (`vscode.lm`, e.g. GitHub Copilot) — no external HTTP calls, no API keys. Supports 15 commit styles, optional Gitmoji prefixes, seven commit-message languages, EN/ES UI localization, and smart body generation.
+VS Code extension (`dawn1095.vscode-llm-api-git-commit-generator`, v1.4.0) that generates Git commit messages from repository changes using VS Code's built-in Language Model API (`vscode.lm`, e.g. GitHub Copilot) — no external HTTP calls, no API keys. Supports 15 commit styles, optional Gitmoji prefixes, eight commit-message languages (including Chinese), EN/ES UI localization, and smart body generation.
 
 ## Architecture & Data Flow
 
@@ -77,4 +77,4 @@ Debug: F5 in VS Code (`.vscode/launch.json` "Run Extension", preLaunchTask = def
 - Single suite: `src/test/extension.test.ts` (command registration, language detection, i18n strings). Tests compile to `out/test/**/*.test.js`.
 - Run with `bun run test`. Mocha timeout is 20s (`.vscode-test.js`); select another VS Code version with `VSCODE_TEST_VERSION`.
 - No coverage thresholds exist. `vscode-test --coverage` is available (bundled c8) but unconfigured.
-- When asserting extension presence, the id is `m1n.vscode-llm-api-git-commit-generator`.
+- When asserting extension presence, the id is `dawn1095.vscode-llm-api-git-commit-generator`.

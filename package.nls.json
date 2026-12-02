@@ -22,6 +22,7 @@
   "configuration.language.it": "Italiano (Italian)",
   "configuration.language.pt": "Português (Portuguese)",
   "configuration.language.ja": "日本語 (Japanese)",
+  "configuration.language.zh": "中文 (Chinese)",
   "configuration.language.description": "Commit message language. 'auto' detects the language from the VS Code locale.",
   "configuration.style.conventional": "Conventional Commits - type: description",
   "configuration.style.angular": "Angular/Google - type(scope): description",

@@ -22,6 +22,7 @@
   "configuration.language.it": "Italiano",
   "configuration.language.pt": "Portugués",
   "configuration.language.ja": "Japonés",
+  "configuration.language.zh": "Chino",
   "configuration.language.description": "Idioma del mensaje de commit. 'auto' usa el idioma de VS Code.",
   "configuration.style.conventional": "Conventional Commits - tipo: descripción",
   "configuration.style.angular": "Angular/Google - tipo(alcance): descripción",

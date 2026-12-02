@@ -42,7 +42,7 @@ export interface CommitMessage {
 }
 
 export interface ExtensionConfig {
-  language: 'auto' | 'en' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'ja';
+  language: 'auto' | 'en' | 'es' | 'fr' | 'de' | 'it' | 'pt' | 'ja' | 'zh';
   style: CommitStyle;
   useGitmojis: boolean;
   includeBody: boolean;

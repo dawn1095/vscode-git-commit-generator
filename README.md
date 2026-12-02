@@ -1,15 +1,15 @@
 # Git Commit Message Generator
 
-[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-blue.svg)](https://marketplace.visualstudio.com/items?itemName=m1n.vscode-llm-api-git-commit-generator)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-green.svg)](https://github.com/dawn1095/vscode-git-commit-generator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-green.svg)](https://github.com/M1n-74316D65/vscode-git-commit-generator)
+[![VS Code Extension](https://img.shields.io/badge/VS%20Code-Extension-blue.svg)](https://github.com/dawn1095/vscode-git-commit-generator)
 
 Generate Git commit messages from repository changes in VS Code. The extension uses the VS Code Language Model API. It does not use an external API key.
 
 ## Features
 
 - Choose from 15 commit message styles.
-- Write messages in English, Spanish, French, German, Italian, Portuguese, or Japanese.
+- Write messages in English, Spanish, French, German, Italian, Portuguese, Japanese, or Chinese.
 - Add Gitmoji prefixes when needed.
 - Add a message body for changes that affect several files.
 - Use recent commits as context for the selected style.
@@ -87,7 +87,7 @@ Open Settings with `Ctrl+,` or `Cmd+,`. Search for `Git Commit Generator`.
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `gitCommitGenerator.language` | `auto` | Select `auto`, `en`, `es`, `fr`, `de`, `it`, `pt`, or `ja` for the message language. |
+| `gitCommitGenerator.language` | `auto` | Select `auto`, `en`, `es`, `fr`, `de`, `it`, `pt`, `ja`, or `zh` for the message language. |
 | `gitCommitGenerator.style` | `conventional` | Select the commit message style. |
 | `gitCommitGenerator.useGitmojis` | `true` | Add Gitmoji prefixes. |
 | `gitCommitGenerator.includeBody` | `true` | Add a body for complex changes. |
@@ -129,7 +129,7 @@ Open Settings with `Ctrl+,` or `Cmd+,`. Search for `Git Commit Generator`.
 ## Develop
 
 ```bash
-git clone https://github.com/M1n-74316D65/vscode-git-commit-generator.git
+git clone https://github.com/dawn1095/vscode-git-commit-generator.git
 cd vscode-git-commit-generator
 bun install
 bun run compile
@@ -161,5 +161,5 @@ the Visual Studio Marketplace instead of packaging a second copy.
 
 ## Support
 
-- [Report an issue](https://github.com/M1n-74316D65/vscode-git-commit-generator/issues)
-- [View the extension in the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=m1n.vscode-llm-api-git-commit-generator)
+- [Report an issue](https://github.com/dawn1095/vscode-git-commit-generator/issues)
+- [View the source repository](https://github.com/dawn1095/vscode-git-commit-generator)

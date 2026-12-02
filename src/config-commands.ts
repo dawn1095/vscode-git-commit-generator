@@ -5,7 +5,7 @@ import { CommitStyle } from './types';
 import { LogManager } from './logger';
 import { NotificationManager } from './notifications';
 
-export const EXTENSION_SETTINGS_QUERY = '@ext:m1n.vscode-llm-api-git-commit-generator';
+export const EXTENSION_SETTINGS_QUERY = '@ext:dawn1095.vscode-llm-api-git-commit-generator';
 
 // Warn that no language models are available and offer follow-up actions
 async function showNoModelsWarning(): Promise<void> {

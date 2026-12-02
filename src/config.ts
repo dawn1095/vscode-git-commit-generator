@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { ExtensionConfig, CommitStyle } from './types';
 import { getTranslation } from './i18n';
 
-const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de', 'it', 'pt', 'ja'] as const;
+const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de', 'it', 'pt', 'ja', 'zh'] as const;
 
 export async function migrateLegacyState(
   globalState: vscode.Memento,

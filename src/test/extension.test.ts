@@ -24,7 +24,7 @@ import { GenerationContext } from '../types';
 
 suite('Git Commit Generator', () => {
   test('registers contributed commands', async () => {
-    const extension = vscode.extensions.getExtension('m1n.vscode-llm-api-git-commit-generator');
+    const extension = vscode.extensions.getExtension('dawn1095.vscode-llm-api-git-commit-generator');
 
     assert.ok(extension);
     await extension.activate();
@@ -93,7 +93,7 @@ suite('Git Commit Generator', () => {
   test('returns a supported language when auto-detecting', () => {
     const language = ConfigManager.getLanguage();
 
-    assert.ok(['en', 'es', 'fr', 'de', 'it', 'pt', 'ja'].includes(language));
+    assert.ok(['en', 'es', 'fr', 'de', 'it', 'pt', 'ja', 'zh'].includes(language));
   });
 
   test('loads translation messages for the active language', () => {

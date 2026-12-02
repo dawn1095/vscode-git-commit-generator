@@ -513,6 +513,7 @@ export class LLMManager {
       it: 'Italian',
       pt: 'Portuguese',
       ja: 'Japanese',
+      zh: 'Chinese (Simplified)',
     };
     prompt += `\n\nWrite the commit message in ${languageNames[context.language] ?? 'English'}.`;
 

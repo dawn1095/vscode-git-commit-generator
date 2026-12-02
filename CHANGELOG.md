@@ -5,6 +5,12 @@ All notable changes to the Git Commit Message Generator extension will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-03
+
+### Added
+
+- Add Simplified Chinese (`zh`) to the commit-message language options, the `auto` locale-detection map, and the prompt language table.
+
 ## [1.3.1] - 2026-08-11
 
 ### Changed
