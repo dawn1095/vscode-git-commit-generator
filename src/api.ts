@@ -20,9 +20,72 @@ export class ApiError extends Error {
 }
 
 const CHAT_TIMEOUT_MS = 60_000;
+const MODELS_TIMEOUT_MS = 15_000;
 // Rough characters-per-token ratio used to size prompts for backends whose
 // exact tokenizer is unavailable.
 const CHARS_PER_TOKEN = 3.5;
+
+export interface ApiModelInfo {
+  id: string;
+  name?: string;
+  owner?: string;
+  contextLength?: number;
+}
+
+function stringField(record: object, key: string): string | undefined {
+  if (!(key in record)) {
+    return undefined;
+  }
+  const value = (record as Record<string, unknown>)[key];
+  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined;
+}
+
+/**
+ * Parse an OpenAI-compatible `/models` payload into a de-duplicated list.
+ * Kept as a pure function so shape tolerance is testable without a gateway.
+ */
+export function parseModelListResponse(payload: unknown): ApiModelInfo[] {
+  if (typeof payload !== 'object' || payload === null || !('data' in payload)) {
+    return [];
+  }
+
+  const data = payload.data;
+  if (!Array.isArray(data)) {
+    return [];
+  }
+
+  const seen = new Set<string>();
+  const models: ApiModelInfo[] = [];
+
+  for (const entry of data) {
+    if (typeof entry !== 'object' || entry === null || !('id' in entry)) {
+      continue;
+    }
+    const id = stringField(entry, 'id');
+    if (!id || seen.has(id)) {
+      continue;
+    }
+    seen.add(id);
+
+    let contextLength: number | undefined;
+    if ('context_length' in entry && typeof entry.context_length === 'number') {
+      contextLength = entry.context_length;
+    } else if ('max_input_tokens' in entry && typeof entry.max_input_tokens === 'number') {
+      contextLength = entry.max_input_tokens;
+    }
+
+    models.push({
+      id,
+      name: stringField(entry, 'display_name')
+        ?? stringField(entry, 'name')
+        ?? stringField(entry, 'magpie_label'),
+      owner: stringField(entry, 'owned_by'),
+      contextLength,
+    });
+  }
+
+  return models;
+}
 
 /**
  * Minimal OpenAI-compatible chat client (no extra dependencies).
@@ -44,6 +107,52 @@ export class ApiClient {
    */
   static isEnabled(settings: ApiSettings = ApiClient.getSettings()): boolean {
     return settings.baseUrl.length > 0 && settings.model.length > 0;
+  }
+
+  /**
+   * List the models the configured gateway currently exposes.
+   */
+  static async listModels(
+    settings: ApiSettings,
+    cancellationToken?: vscode.CancellationToken
+  ): Promise<ApiModelInfo[]> {
+    const url = `${settings.baseUrl}/models`;
+    const headers: Record<string, string> = {};
+    if (settings.apiKey) {
+      headers['Authorization'] = `Bearer ${settings.apiKey}`;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), MODELS_TIMEOUT_MS);
+    const cancellation = cancellationToken?.onCancellationRequested(() => controller.abort());
+
+    try {
+      const response = await fetch(url, { headers, signal: controller.signal });
+      if (!response.ok) {
+        const detail = await response.text().catch(() => '');
+        throw new ApiError(`API ${response.status}: ${detail.slice(0, 300)}`);
+      }
+
+      const models = parseModelListResponse(await response.json());
+      if (models.length === 0) {
+        throw new ApiError('API returned no models');
+      }
+      return models;
+    } catch (error) {
+      if (error instanceof ApiError) {
+        throw error;
+      }
+      if (cancellationToken?.isCancellationRequested) {
+        throw new vscode.CancellationError();
+      }
+      if (error instanceof Error && error.name === 'AbortError') {
+        throw new ApiError('API request timed out');
+      }
+      throw new ApiError(error instanceof Error ? error.message : String(error));
+    } finally {
+      clearTimeout(timer);
+      cancellation?.dispose();
+    }
   }
 
   /**

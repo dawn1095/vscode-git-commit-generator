@@ -10,6 +10,7 @@
   "commands.selectModel": "Seleccionar modelo de lenguaje",
   "commands.openSettings": "Abrir configuración",
   "commands.refreshModels": "Actualizar modelos disponibles",
+  "commands.syncApiModels": "Sincronizar modelos de la pasarela",
   "commands.selectStyle": "Seleccionar estilo de commit",
   "commands.toggleGitmojis": "Activar o desactivar Gitmojis",
   "commands.showLogs": "Mostrar registros",

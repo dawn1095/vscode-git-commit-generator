@@ -5,6 +5,18 @@ All notable changes to the Git Commit Message Generator extension will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## [1.6.0] - 2026-12-05
+
+### Added
+
+- Add `Git Commit: Sync Gateway Models` (`git-commit-generator.syncApiModels`) to fetch the model and routing-group list live from `gitCommitGenerator.api.baseUrl`'s `/models` endpoint and select one.
+- Link the `gitCommitGenerator.api.model` setting description to the sync command so the model list can be refreshed from the Settings editor.
+
+### Changed
+
+- Stop pinning `gitCommitGenerator.api.model` to a static `enum`: the gateway list changes at runtime and VS Code does not allow extensions to update setting enums dynamically, so the setting is now a free-text id backed by the live sync picker.
+
 ## [1.5.1] - 2026-12-03
 
 ### Changed

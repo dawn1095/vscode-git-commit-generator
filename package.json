@@ -2,7 +2,7 @@
   "name": "vscode-llm-api-git-commit-generator",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "publisher": "dawn1095",
   "icon": "resources/icon.png",
   "repository": {
@@ -77,6 +77,12 @@
         "command": "git-commit-generator.openSettings",
         "title": "%commands.openSettings%",
         "category": "%commands.category%"
+      },
+      {
+        "command": "git-commit-generator.syncApiModels",
+        "title": "%commands.syncApiModels%",
+        "category": "%commands.category%",
+        "icon": "$(sync)"
       },
       {
         "command": "git-commit-generator.refreshModels",
@@ -198,21 +204,7 @@
         "gitCommitGenerator.api.model": {
           "type": "string",
           "default": "deepseek/deepseek-flash",
-          "enum": [
-            "deepseek/deepseek-flash",
-            "group/deepseek",
-            "group/free",
-            "group/gemini",
-            "group/glm",
-            "group/kimi",
-            "group/others",
-            "group/qwen",
-            "group/workbuddy",
-            "group/zcode",
-            "tokenrouter/deepseek/deepseek-v4.1-flash-1017-free",
-            "txhy-translate/hy"
-          ],
-          "markdownDescription": "Model id for the OpenAI-compatible endpoint. The dropdown lists the models currently exposed by the gateway; edit settings.json to use an id not shown here."
+          "markdownDescription": "Model id for the OpenAI-compatible endpoint. The gateway's model and routing-group list changes at runtime, so it cannot be pinned to a static dropdown: use [sync the model list from the gateway](command:git-commit-generator.syncApiModels) to pick from what it currently exposes, or type an id directly."
         },
         "gitCommitGenerator.api.key": {
           "type": "string",

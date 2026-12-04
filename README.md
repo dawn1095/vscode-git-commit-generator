@@ -53,8 +53,8 @@ Open the Command Palette with `Ctrl+Shift+P` or `Cmd+Shift+P`.
 | `Git Commit: Select Commit Style` | Select a commit message style. |
 | `Git Commit: Toggle Gitmojis` | Turn Gitmoji prefixes on or off. |
 | `Git Commit: Select Language Model` | Select an available language model. |
+| `Git Commit: Sync Gateway Models` | Fetch the model and routing-group list from `gitCommitGenerator.api.baseUrl` and select one. |
 | `Git Commit: Refresh Available Models` | Refresh the available model list. |
-| `Git Commit: Open Settings` | Open the extension settings. |
 | `Git Commit: Show Logs` | Open the Git Commit Generator output channel. |
 
 The Source Control title bar keeps the generate action inline. Its overflow menu
@@ -96,7 +96,7 @@ Open Settings with `Ctrl+,` or `Cmd+,`. Search for `Git Commit Generator`.
 | `gitCommitGenerator.excludeFiles` | `["**/package-lock.json", "**/.env*"]` | Set glob patterns for paths excluded from the model diff. |
 | `gitCommitGenerator.modelFamily` | `gpt-4o` | Set the preferred language model family. |
 | `gitCommitGenerator.api.baseUrl` | `""` | OpenAI-compatible base URL (e.g. `http://127.0.0.1:3425/v1`). With `api.model`, routes generation through that endpoint instead of the VS Code Language Model API. |
-| `gitCommitGenerator.api.model` | `""` | Model id for the OpenAI-compatible endpoint (e.g. `deepseek/deepseek-flash`). |
+| `gitCommitGenerator.api.model` | `deepseek/deepseek-flash` | Model id for the OpenAI-compatible endpoint. The gateway's list changes at runtime, so use `Git Commit: Sync Gateway Models` (or the link in the setting description) to pick from what it currently exposes. |
 | `gitCommitGenerator.api.key` | `""` | Bearer token for the endpoint; leave empty for local gateways. |
 | `gitCommitGenerator.api.maxInputTokens` | `128000` | Approximate input token budget for the endpoint. |
 

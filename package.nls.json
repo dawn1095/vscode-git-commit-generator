@@ -10,6 +10,7 @@
   "commands.selectModel": "Select Language Model",
   "commands.openSettings": "Open Settings",
   "commands.refreshModels": "Refresh Available Models",
+  "commands.syncApiModels": "Sync Gateway Models",
   "commands.selectStyle": "Select Commit Style",
   "commands.toggleGitmojis": "Toggle Gitmojis",
   "commands.showLogs": "Show Logs",
