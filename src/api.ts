@@ -87,6 +87,57 @@ export function parseModelListResponse(payload: unknown): ApiModelInfo[] {
   return models;
 }
 
+interface ManifestConfigurationProperty {
+  enum?: string[];
+}
+
+interface ManifestConfigurationSection {
+  properties?: Record<string, ManifestConfigurationProperty>;
+}
+
+interface ExtensionManifest {
+  contributes?: {
+    configuration?: ManifestConfigurationSection | ManifestConfigurationSection[];
+  };
+}
+
+/**
+ * Rewrite the api.model enum inside a packaged manifest so the Settings
+ * dropdown reflects the gateway's live list after a window reload.
+ * Structural cast is safe: the shape is our own packaged manifest.
+ */
+export function applyModelEnumToManifest(
+  manifestText: string,
+  ids: string[]
+): { text: string; changed: boolean } {
+  const manifest = JSON.parse(manifestText) as ExtensionManifest;
+  const configuration = manifest.contributes?.configuration;
+  if (!configuration) {
+    return { text: manifestText, changed: false };
+  }
+
+  const sections = Array.isArray(configuration) ? configuration : [configuration];
+  let property: ManifestConfigurationProperty | undefined;
+  for (const section of sections) {
+    const candidate = section.properties?.['gitCommitGenerator.api.model'];
+    if (candidate) {
+      property = candidate;
+      break;
+    }
+  }
+  if (!property) {
+    return { text: manifestText, changed: false };
+  }
+
+  const currentEnum = Array.isArray(property.enum) ? property.enum : [];
+  if (currentEnum.length === ids.length && currentEnum.every((id, index) => id === ids[index])) {
+    return { text: manifestText, changed: false };
+  }
+
+  property.enum = [...ids];
+  return { text: `${JSON.stringify(manifest, null, 2)}\n`, changed: true };
+}
+
 /**
  * Minimal OpenAI-compatible chat client (no extra dependencies).
  */

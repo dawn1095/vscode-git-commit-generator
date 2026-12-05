@@ -50,13 +50,13 @@ suite('Git Commit Generator', () => {
     assert.strictEqual(manifest.capabilities.virtualWorkspaces.supported, false);
   });
 
-  test('gateway model list is synced at runtime instead of a static enum', () => {
+  test('api.model dropdown links to the gateway sync command', () => {
     const root = path.resolve(__dirname, '../..');
     const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
     const property = manifest.contributes.configuration.properties['gitCommitGenerator.api.model'];
     const commands = manifest.contributes.commands as Array<{ command: string }>;
 
-    assert.strictEqual(property.enum, undefined);
+    assert.ok(Array.isArray(property.enum) && property.enum.length > 0);
     assert.ok(
       property.markdownDescription.includes('command:git-commit-generator.syncApiModels'),
       'api.model must link to the gateway model sync command'
