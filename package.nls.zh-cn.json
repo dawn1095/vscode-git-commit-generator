@@ -49,6 +49,5 @@
   "configuration.includeBody": "为复杂更改生成详细正文。",
   "configuration.bodyThreshold": "生成正文所需的最少更改文件数。",
   "configuration.recentCommitsCount": "作为上下文包含的最近提交数量。",
-  "configuration.excludeFiles": "从发送给模型的 diff 中排除文件的 glob 模式。支持 **、* 和 ?。",
-  "configuration.modelFamily": "首选语言模型系列。模型选择器会自动设置此值。"
+  "configuration.excludeFiles": "从发送给模型的 diff 中排除文件的 glob 模式。支持 **、* 和 ?。"
 }

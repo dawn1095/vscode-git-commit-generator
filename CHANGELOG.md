@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.6.1] - 2026-12-05
 
+### Removed
+
+- Remove `gitCommitGenerator.modelFamily`: the language-model path now falls back from the picked model id straight to any available model, and the setting no longer surfaces an internal concept in the Settings editor.
+
 ### Fixed
 
 - Restore the `gitCommitGenerator.api.model` dropdown: `Sync Gateway Models` now rewrites the installed manifest's enum with the gateway's live model and routing-group list and prompts for a window reload, so the Settings dropdown itself stays in sync.

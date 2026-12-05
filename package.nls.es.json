@@ -49,6 +49,5 @@
   "configuration.includeBody": "Genera un cuerpo detallado para cambios complejos.",
   "configuration.bodyThreshold": "Número mínimo de archivos modificados para generar un cuerpo.",
   "configuration.recentCommitsCount": "Número de commits recientes que se usan como contexto.",
-  "configuration.excludeFiles": "Patrones glob para excluir archivos del diff enviado al modelo. Admite **, * y ?.",
-  "configuration.modelFamily": "Familia de modelos preferida. El selector de modelos establece este valor automáticamente."
+  "configuration.excludeFiles": "Patrones glob para excluir archivos del diff enviado al modelo. Admite **, * y ?."
 }

@@ -240,7 +240,6 @@ export function registerConfigCommands(context: vscode.ExtensionContext): void {
             });
 
             if (selected) {
-              await config.update('modelFamily', selected.model.family, true);
               await ConfigManager.setModelId(selected.model.id);
               LLMManager.clearModelCache();
               LogManager.info(`Language model selected (${selected.model.vendor}:${selected.model.id})`);

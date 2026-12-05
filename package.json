@@ -304,11 +304,6 @@
             "type": "string"
           },
           "description": "%configuration.excludeFiles%"
-        },
-        "gitCommitGenerator.modelFamily": {
-          "type": "string",
-          "default": "gpt-4o",
-          "description": "%configuration.modelFamily%"
         }
       }
     }
