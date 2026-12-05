@@ -60,7 +60,6 @@ export class ConfigManager {
       excludeFiles: (config.get<unknown[]>('excludeFiles', []) ?? []).filter(
         (pattern): pattern is string => typeof pattern === 'string'
       ),
-      modelFamily: config.get<string>('modelFamily', 'gpt-4o') as ExtensionConfig['modelFamily'],
     };
   }
 

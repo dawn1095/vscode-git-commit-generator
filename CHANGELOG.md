@@ -5,6 +5,16 @@ All notable changes to the Git Commit Message Generator extension will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-05
+
+### Removed
+
+- Remove `gitCommitGenerator.modelFamily`: the language-model path now falls back from the picked model id straight to any available model, and the setting no longer surfaces an internal concept in the Settings editor.
+
+### Fixed
+
+- Restore the `gitCommitGenerator.api.model` dropdown: `Sync Gateway Models` now rewrites the installed manifest's enum with the gateway's live model and routing-group list and prompts for a window reload, so the Settings dropdown itself stays in sync.
+- The dropdown snapshot now matches the gateway at packaging time, and the currently configured id is always kept selectable.
 
 ## [1.6.0] - 2026-12-05
 
@@ -15,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Stop pinning `gitCommitGenerator.api.model` to a static `enum`: the gateway list changes at runtime and VS Code does not allow extensions to update setting enums dynamically, so the setting is now a free-text id backed by the live sync picker.
+- Ship the `gitCommitGenerator.api.model` dropdown from a packaging-time snapshot of the gateway list instead of a hand-maintained one (superseded in 1.6.1 by the manifest rewrite on sync).
 
 ## [1.5.1] - 2026-12-03
 

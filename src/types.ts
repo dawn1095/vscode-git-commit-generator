@@ -49,5 +49,4 @@ export interface ExtensionConfig {
   bodyThreshold: number;
   recentCommitsCount: number;
   excludeFiles: string[];
-  modelFamily: string;
 }

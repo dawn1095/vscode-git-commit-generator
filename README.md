@@ -94,7 +94,6 @@ Open Settings with `Ctrl+,` or `Cmd+,`. Search for `Git Commit Generator`.
 | `gitCommitGenerator.bodyThreshold` | `5` | Set the minimum changed-file count that adds a body. |
 | `gitCommitGenerator.recentCommitsCount` | `10` | Set the number of recent commits used as context. |
 | `gitCommitGenerator.excludeFiles` | `["**/package-lock.json", "**/.env*"]` | Set glob patterns for paths excluded from the model diff. |
-| `gitCommitGenerator.modelFamily` | `gpt-4o` | Set the preferred language model family. |
 | `gitCommitGenerator.api.baseUrl` | `""` | OpenAI-compatible base URL (e.g. `http://127.0.0.1:3425/v1`). With `api.model`, routes generation through that endpoint instead of the VS Code Language Model API. |
 | `gitCommitGenerator.api.model` | `deepseek/deepseek-flash` | Model id for the OpenAI-compatible endpoint. The gateway's list changes at runtime, so use `Git Commit: Sync Gateway Models` (or the link in the setting description) to pick from what it currently exposes. |
 | `gitCommitGenerator.api.key` | `""` | Bearer token for the endpoint; leave empty for local gateways. |

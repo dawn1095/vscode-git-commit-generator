@@ -15,6 +15,10 @@
   "commands.toggleGitmojis": "Activar o desactivar Gitmojis",
   "commands.showLogs": "Mostrar registros",
   "configuration.title": "Generador de commits de Git",
+  "configuration.api.baseUrl": "URL base compatible con OpenAI, por ejemplo `http://127.0.0.1:3425/v1`. Junto con `gitCommitGenerator.api.model`, los mensajes de commit se generan a través de este endpoint en lugar de la API de modelos de lenguaje de VS Code.",
+  "configuration.api.model": "Id de modelo para el endpoint compatible con OpenAI. La lista desplegable incluye los modelos que expone la pasarela al empaquetar; usa [sincronizar la lista de modelos desde la pasarela](command:git-commit-generator.syncApiModels) para reescribir esta lista con lo que expone actualmente (se aplica al recargar la ventana), o escribe un id directamente.",
+  "configuration.api.key": "Clave de API enviada como `Authorization: Bearer`. Déjala vacía para pasarelas locales que no requieren autenticación.",
+  "configuration.api.maxInputTokens": "Presupuesto aproximado de tokens de entrada usado para dimensionar el prompt del endpoint compatible con OpenAI.",
   "configuration.language.auto": "Detectar desde el idioma de VS Code",
   "configuration.language.en": "Inglés",
   "configuration.language.es": "Español",
@@ -45,6 +49,5 @@
   "configuration.includeBody": "Genera un cuerpo detallado para cambios complejos.",
   "configuration.bodyThreshold": "Número mínimo de archivos modificados para generar un cuerpo.",
   "configuration.recentCommitsCount": "Número de commits recientes que se usan como contexto.",
-  "configuration.excludeFiles": "Patrones glob para excluir archivos del diff enviado al modelo. Admite **, * y ?.",
-  "configuration.modelFamily": "Familia de modelos preferida. El selector de modelos establece este valor automáticamente."
+  "configuration.excludeFiles": "Patrones glob para excluir archivos del diff enviado al modelo. Admite **, * y ?."
 }

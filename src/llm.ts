@@ -393,18 +393,12 @@ export class LLMManager {
    * Get available model with intelligent fallback strategy
    */
   private static async getAvailableModel(): Promise<vscode.LanguageModelChat | null> {
-    const config = vscode.workspace.getConfiguration('gitCommitGenerator');
-    const preferredFamily = config.get<string>('modelFamily', 'gpt-4o');
     const preferredId = ConfigManager.getModelId();
 
     // Check cache first
     if (this.modelCache && Date.now() - this.modelCache.timestamp < MODEL_CACHE_TTL_MS) {
-      const cached = this.modelCache.models.find(m => {
-        if (preferredId) return m.id === preferredId;
-        if (preferredFamily) return m.family === preferredFamily;
-        return true;
-      });
-        if (cached) {
+      const cached = this.modelCache.models.find(m => !preferredId || m.id === preferredId);
+      if (cached) {
         return cached;
       }
     }
@@ -419,16 +413,7 @@ export class LLMManager {
         }
       }
 
-      // Strategy 2: Try preferred model by family
-      if (preferredFamily) {
-        const models = await vscode.lm.selectChatModels({ family: preferredFamily });
-        if (models.length > 0) {
-          this.cacheModels(models);
-          return models[0];
-        }
-      }
-
-      // Strategy 3: Get any available model
+      // Strategy 2: Get any available model
       const models = await vscode.lm.selectChatModels({});
       if (models.length > 0) {
         this.cacheModels(models);

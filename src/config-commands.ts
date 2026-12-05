@@ -1,10 +1,113 @@
 import * as vscode from 'vscode';
 import { ConfigManager } from './config';
-import { ApiClient } from './api';
+import { ApiClient, ApiModelInfo, applyModelEnumToManifest } from './api';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { LLMManager } from './llm';
 import { CommitStyle } from './types';
 import { LogManager } from './logger';
 import { NotificationManager } from './notifications';
+
+async function syncApiModels(context: vscode.ExtensionContext): Promise<void> {
+  const translation = ConfigManager.getTranslation();
+  const config = vscode.workspace.getConfiguration('gitCommitGenerator');
+  const settings = ApiClient.getSettings();
+
+  if (!settings.baseUrl) {
+    const openSettings = await vscode.window.showWarningMessage(
+      translation.messages.apiBaseUrlMissing,
+      translation.messages.openSettings
+    );
+    if (openSettings === translation.messages.openSettings) {
+      await openExtensionSettings();
+    }
+    return;
+  }
+
+  let models: ApiModelInfo[] = [];
+  await vscode.window.withProgress(
+    {
+      location: vscode.ProgressLocation.Notification,
+      title: translation.messages.syncingApiModels,
+      cancellable: false
+    },
+    async () => {
+      try {
+        models = await ApiClient.listModels(settings);
+      } catch (error) {
+        NotificationManager.showError(
+          translation.messages.errorSyncingApiModels,
+          'Syncing gateway models failed',
+          error
+        );
+      }
+    }
+  );
+
+  if (models.length === 0) {
+    return;
+  }
+
+  // 当前配置值不在网关列表时一并并入 enum，避免设置 UI 报无效值
+  const ids = [...models.map((model) => model.id)];
+  if (settings.model && !ids.includes(settings.model)) {
+    ids.push(settings.model);
+  }
+
+  if (context.extensionMode === vscode.ExtensionMode.Production) {
+    try {
+      const manifestPath = path.join(context.extensionPath, 'package.json');
+      const { text, changed } = applyModelEnumToManifest(
+        fs.readFileSync(manifestPath, 'utf8'),
+        ids
+      );
+      if (changed) {
+        fs.writeFileSync(manifestPath, text);
+        const choice = await vscode.window.showInformationMessage(
+          translation.messages.apiModelsSynced.replace('{0}', String(ids.length)),
+          translation.messages.reloadWindow,
+          translation.messages.selectApiModelNow
+        );
+        if (choice === translation.messages.reloadWindow) {
+          await vscode.commands.executeCommand('workbench.action.reloadWindow');
+          return;
+        }
+        if (choice !== translation.messages.selectApiModelNow) {
+          return;
+        }
+      }
+    } catch (error) {
+      // 安装目录只读等场景：下拉无法改写，仍可继续用 QuickPick 选择
+      LogManager.warn(`Cannot rewrite the installed manifest model enum: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  const current = settings.model;
+  const items = models.map((model) => ({
+    label: model.name ?? model.id,
+    description: model.id === current ? `$(check) ${model.id}` : model.id,
+    detail: [model.owner, model.contextLength ? `${model.contextLength.toLocaleString()} tokens` : undefined]
+      .filter(Boolean)
+      .join(' · '),
+    modelId: model.id
+  }));
+
+  const selected = await vscode.window.showQuickPick(items, {
+    title: translation.messages.apiModelsTitle.replace('{0}', String(models.length)),
+    placeHolder: translation.messages.selectApiModel,
+    ignoreFocusOut: true,
+    matchOnDescription: true,
+    matchOnDetail: true
+  });
+
+  if (!selected) {
+    LogManager.info(`Gateway model list synced (${models.length} models), no selection made`);
+    return;
+  }
+
+  await config.update('api.model', selected.modelId, apiModelTarget(config));
+  LogManager.info(`Gateway model selected (${selected.modelId})`);
+}
 
 export const EXTENSION_SETTINGS_QUERY = '@ext:dawn1095.vscode-llm-api-git-commit-generator';
 
@@ -43,67 +146,6 @@ function apiModelTarget(config: vscode.WorkspaceConfiguration): vscode.Configura
     return vscode.ConfigurationTarget.Workspace;
   }
   return vscode.ConfigurationTarget.Global;
-}
-
-async function syncApiModels(): Promise<void> {
-  const translation = ConfigManager.getTranslation();
-  const config = vscode.workspace.getConfiguration('gitCommitGenerator');
-  const settings = ApiClient.getSettings();
-
-  if (!settings.baseUrl) {
-    const openSettings = await vscode.window.showWarningMessage(
-      translation.messages.apiBaseUrlMissing,
-      translation.messages.openSettings
-    );
-    if (openSettings === translation.messages.openSettings) {
-      await openExtensionSettings();
-    }
-    return;
-  }
-
-  await vscode.window.withProgress(
-    {
-      location: vscode.ProgressLocation.Notification,
-      title: translation.messages.syncingApiModels,
-      cancellable: false
-    },
-    async () => {
-      try {
-        const models = await ApiClient.listModels(settings);
-        const current = settings.model;
-        const items = models.map((model) => ({
-          label: model.name ?? model.id,
-          description: model.id === current ? `$(check) ${model.id}` : model.id,
-          detail: [model.owner, model.contextLength ? `${model.contextLength.toLocaleString()} tokens` : undefined]
-            .filter(Boolean)
-            .join(' · '),
-          modelId: model.id
-        }));
-
-        const selected = await vscode.window.showQuickPick(items, {
-          title: translation.messages.apiModelsTitle.replace('{0}', String(models.length)),
-          placeHolder: translation.messages.selectApiModel,
-          ignoreFocusOut: true,
-          matchOnDescription: true,
-          matchOnDetail: true
-        });
-
-        if (!selected) {
-          LogManager.info(`Gateway model list synced (${models.length} models), no selection made`);
-          return;
-        }
-
-        await config.update('api.model', selected.modelId, apiModelTarget(config));
-        LogManager.info(`Gateway model selected (${selected.modelId})`);
-      } catch (error) {
-        NotificationManager.showError(
-          translation.messages.errorSyncingApiModels,
-          'Syncing gateway models failed',
-          error
-        );
-      }
-    }
-  );
 }
 
 // Style definitions with categories for QuickPick
@@ -198,7 +240,6 @@ export function registerConfigCommands(context: vscode.ExtensionContext): void {
             });
 
             if (selected) {
-              await config.update('modelFamily', selected.model.family, true);
               await ConfigManager.setModelId(selected.model.id);
               LLMManager.clearModelCache();
               LogManager.info(`Language model selected (${selected.model.vendor}:${selected.model.id})`);
@@ -224,7 +265,7 @@ export function registerConfigCommands(context: vscode.ExtensionContext): void {
   // Command to sync the gateway model list from the settings page
   const syncApiModelsDisposable = vscode.commands.registerCommand(
     'git-commit-generator.syncApiModels',
-    () => syncApiModels()
+    () => syncApiModels(context)
   );
 
   // Command to refresh/check available models and open selector
