@@ -55,10 +55,11 @@ suite('Git Commit Generator', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
     const property = manifest.contributes.configuration.properties['gitCommitGenerator.api.model'];
     const commands = manifest.contributes.commands as Array<{ command: string }>;
+    const english = JSON.parse(fs.readFileSync(path.join(root, 'package.nls.json'), 'utf8'));
 
     assert.ok(Array.isArray(property.enum) && property.enum.length > 0);
     assert.ok(
-      property.markdownDescription.includes('command:git-commit-generator.syncApiModels'),
+      english['configuration.api.model'].includes('command:git-commit-generator.syncApiModels'),
       'api.model must link to the gateway model sync command'
     );
     assert.ok(commands.some((c) => c.command === 'git-commit-generator.syncApiModels'));
@@ -85,11 +86,13 @@ suite('Git Commit Generator', () => {
     const manifestText = fs.readFileSync(path.join(root, 'package.json'), 'utf8');
     const english = JSON.parse(fs.readFileSync(path.join(root, 'package.nls.json'), 'utf8'));
     const spanish = JSON.parse(fs.readFileSync(path.join(root, 'package.nls.es.json'), 'utf8'));
+    const chinese = JSON.parse(fs.readFileSync(path.join(root, 'package.nls.zh-cn.json'), 'utf8'));
     const referenced = new Set(
       Array.from(manifestText.matchAll(/%([^%]+)%/g), (match) => match[1])
     );
 
     assert.deepStrictEqual(Object.keys(spanish).sort(), Object.keys(english).sort());
+    assert.deepStrictEqual(Object.keys(chinese).sort(), Object.keys(english).sort());
     assert.deepStrictEqual([...referenced].sort(), Object.keys(english).sort());
   });
 

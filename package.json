@@ -199,7 +199,7 @@
         "gitCommitGenerator.api.baseUrl": {
           "type": "string",
           "default": "",
-          "markdownDescription": "OpenAI-compatible base URL, for example `http://127.0.0.1:3425/v1`. When set together with `gitCommitGenerator.api.model`, commit messages are generated through this endpoint instead of the VS Code Language Model API."
+          "markdownDescription": "%configuration.api.baseUrl%"
         },
         "gitCommitGenerator.api.model": {
           "type": "string",
@@ -219,17 +219,17 @@
             "tokenrouter/deepseek/deepseek-v4.1-flash-1017-free",
             "txhy-translate/hy"
           ],
-          "markdownDescription": "Model id for the OpenAI-compatible endpoint. The dropdown ships with the models the gateway exposed at packaging time; use [sync the model list from the gateway](command:git-commit-generator.syncApiModels) to rewrite this dropdown with what it currently exposes (a window reload applies it), or type an id directly."
+          "markdownDescription": "%configuration.api.model%"
         },
         "gitCommitGenerator.api.key": {
           "type": "string",
           "default": "",
-          "markdownDescription": "API key sent as `Authorization: Bearer`. Leave empty for local gateways that need no authentication."
+          "markdownDescription": "%configuration.api.key%"
         },
         "gitCommitGenerator.api.maxInputTokens": {
           "type": "number",
           "default": 128000,
-          "markdownDescription": "Approximate input token budget used to size the prompt for the OpenAI-compatible endpoint."
+          "markdownDescription": "%configuration.api.maxInputTokens%"
         },
         "gitCommitGenerator.style": {
           "type": "string",
